@@ -3,22 +3,24 @@ class Solution {
         if (s.length() != t.length()){
             return false;
         }
-        HashMap<Character, Integer> map = new HashMap<>();
+        Map <Character, Integer> map = new HashMap<>();
 
-        for (int i = 0; i < s.length(); i++) {
-            if (map.get(s.charAt(i)) == null){
-                map.put(s.charAt(i), 1);
+        for (Character currChar : s.toCharArray()){
+            if (map.get(currChar) == null){
+                map.put(currChar, 1);
             } else {
-                map.put(s.charAt(i), map.get(s.charAt(i))+ 1);
+                map.put(currChar, map.get(currChar)+1);
             }
         }
-        for (int i = 0; i < t.length(); i++) {
-            if (map.get(t.charAt(i)) == null || map.get(t.charAt(i)) == 0){
+
+        for (Character currChar : t.toCharArray()) {
+
+            if (map.get(currChar) == null || map.get(currChar) == 0) {
                 return false;
             } else {
-                map.put(t.charAt(i), map.get(t.charAt(i)) - 1);
+                map.put(currChar, map.get(currChar) - 1);
             }
-        }
+        }    
         return true;
     }
 }
