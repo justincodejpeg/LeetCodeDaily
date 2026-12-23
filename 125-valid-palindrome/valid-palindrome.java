@@ -1,24 +1,24 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        int leftPointer = 0;
-        int rightPointer = s.length()-1;
-        String lowercaseString = s.toLowerCase();
+        int left = 0;
+        int right = s.length() - 1;
 
-        while (leftPointer < rightPointer){
-            
-            while (leftPointer < rightPointer && !Character.isLetterOrDigit(lowercaseString.charAt(leftPointer))){
-                leftPointer++;
+        while (left < right) {
+            // skip non-alphanumeric chars from the left
+            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
             }
-            
-            while (leftPointer < rightPointer && !Character.isLetterOrDigit(lowercaseString.charAt(rightPointer))){
-                rightPointer--;
+            // skip non-alphanumeric chars from the right
+            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
             }
 
-            if (lowercaseString.charAt(leftPointer) != lowercaseString.charAt(rightPointer)){
+            if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
                 return false;
             }
-            leftPointer++;
-            rightPointer--;
+
+            left++;
+            right--;
         }
 
         return true;
